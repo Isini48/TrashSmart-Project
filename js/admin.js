@@ -337,12 +337,89 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // ========================================
-    // Table Search and Filter (Future Enhancement)
+    // District Filter Functionality
     // ========================================
     
     function initTableFilters() {
-        // This can be expanded later to add search and filter functionality
-        console.log('Table filters initialized');
+        const districtFilter = document.getElementById('districtFilter');
+        const clearFilterBtn = document.getElementById('clearFilter');
+        const pendingTable = document.querySelector('#pending-requests tbody');
+        
+        if (districtFilter && clearFilterBtn && pendingTable) {
+            // District filter change handler
+            districtFilter.addEventListener('change', function() {
+                const selectedDistrict = this.value;
+                filterTableByDistrict(selectedDistrict);
+                updateFilterStatus(selectedDistrict);
+            });
+            
+            // Clear filter button handler
+            clearFilterBtn.addEventListener('click', function() {
+                districtFilter.value = '';
+                filterTableByDistrict('');
+                updateFilterStatus('');
+                showMessage('Filter cleared. Showing all districts.', 'info');
+            });
+            
+            console.log('District filter initialized');
+        }
+    }
+    
+    function filterTableByDistrict(district) {
+        const tableRows = document.querySelectorAll('#pending-requests tbody tr');
+        let visibleCount = 0;
+        
+        tableRows.forEach(row => {
+            const rowDistrict = row.getAttribute('data-district');
+            
+            if (!district || district === '' || rowDistrict === district) {
+                row.style.display = '';
+                row.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+                row.classList.add('hidden');
+            }
+        });
+        
+        // Update the count display
+        updateVisibleCount(visibleCount, tableRows.length);
+        
+        // Show message about filtering
+        if (district && district !== '') {
+            showMessage(`Showing ${visibleCount} requests from ${district} district.`, 'info');
+        }
+    }
+    
+    function updateFilterStatus(district) {
+        const filterContainer = document.querySelector('#districtFilter').closest('.bg-white');
+        const statusElement = filterContainer.querySelector('.filter-status');
+        
+        if (statusElement) {
+            statusElement.remove();
+        }
+        
+        if (district && district !== '') {
+            const status = document.createElement('div');
+            status.className = 'filter-status mt-2 text-sm text-green-600 font-medium';
+            status.innerHTML = `<i class="fas fa-filter mr-1"></i>Filtered by: ${district}`;
+            filterContainer.appendChild(status);
+        }
+    }
+    
+    function updateVisibleCount(visible, total) {
+        const countElement = document.querySelector('.visible-count');
+        
+        if (!countElement) {
+            // Create count display if it doesn't exist
+            const filterContainer = document.querySelector('#districtFilter').closest('.bg-white');
+            const countDiv = document.createElement('div');
+            countDiv.className = 'visible-count mt-2 text-sm text-gray-600';
+            countDiv.innerHTML = `<i class="fas fa-list mr-1"></i>Showing ${visible} of ${total} requests`;
+            filterContainer.appendChild(countDiv);
+        } else {
+            countElement.innerHTML = `<i class="fas fa-list mr-1"></i>Showing ${visible} of ${total} requests`;
+        }
     }
     
     // ========================================

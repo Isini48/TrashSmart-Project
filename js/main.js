@@ -146,117 +146,33 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // ========================================
-    // Signup Form Step Management
+    // Signup Form Management
     // ========================================
     
     function initSignupSteps() {
-        const roleSelection = document.getElementById('roleSelection');
+        // Citizen form is now directly visible, no role selection needed
         const citizenForm = document.getElementById('citizenForm');
-        const workerForm = document.getElementById('workerForm');
-        const nextToFormBtn = document.getElementById('nextToForm');
-        const backToRoleBtn = document.getElementById('backToRole');
-        const backToRoleWorkerBtn = document.getElementById('backToRoleWorker');
         
-        // Role selection radio buttons
-        const roleRadios = document.querySelectorAll('input[name="role"]');
-        
-        // Enable/disable Next button based on role selection
-        roleRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-                nextToFormBtn.disabled = false;
-                nextToFormBtn.classList.remove('bg-gray-400', 'cursor-not-allowed');
-                nextToFormBtn.classList.add('bg-green-600', 'hover:bg-green-700');
-            });
-        });
-        
-        // Next button functionality
-        if (nextToFormBtn) {
-            nextToFormBtn.addEventListener('click', function() {
-                const selectedRole = document.querySelector('input[name="role"]:checked');
-                
-                if (selectedRole) {
-                    if (selectedRole.value === 'citizen') {
-                        showCitizenForm();
-                    } else if (selectedRole.value === 'worker') {
-                        showWorkerForm();
-                    }
-                }
-            });
+        if (citizenForm) {
+            // Show citizen form immediately when signup modal opens
+            citizenForm.classList.remove('hidden');
         }
-        
-        // Back button functionality
-        if (backToRoleBtn) {
-            backToRoleBtn.addEventListener('click', function() {
-                showRoleSelection();
-            });
-        }
-        
-        if (backToRoleWorkerBtn) {
-            backToRoleWorkerBtn.addEventListener('click', function() {
-                showRoleSelection();
-            });
-        }
-    }
-    
-    function showRoleSelection() {
-        const roleSelection = document.getElementById('roleSelection');
-        const citizenForm = document.getElementById('citizenForm');
-        const workerForm = document.getElementById('workerForm');
-        
-        roleSelection.classList.remove('hidden');
-        citizenForm.classList.add('hidden');
-        workerForm.classList.add('hidden');
-        
-        // Reset form
-        resetSignupForms();
     }
     
     function showCitizenForm() {
-        const roleSelection = document.getElementById('roleSelection');
         const citizenForm = document.getElementById('citizenForm');
-        const workerForm = document.getElementById('workerForm');
-        
-        roleSelection.classList.add('hidden');
-        citizenForm.classList.remove('hidden');
-        workerForm.classList.add('hidden');
-        
-        citizenForm.classList.add('slide-in-right');
-    }
-    
-    function showWorkerForm() {
-        const roleSelection = document.getElementById('roleSelection');
-        const citizenForm = document.getElementById('citizenForm');
-        const workerForm = document.getElementById('workerForm');
-        
-        roleSelection.classList.add('hidden');
-        citizenForm.classList.add('hidden');
-        workerForm.classList.remove('hidden');
-        
-        workerForm.classList.add('slide-in-right');
+        if (citizenForm) {
+            citizenForm.classList.remove('hidden');
+            citizenForm.classList.add('slide-in-right');
+        }
     }
     
     function resetSignupForms() {
-        // Reset role selection
-        const roleRadios = document.querySelectorAll('input[name="role"]');
-        roleRadios.forEach(radio => {
-            radio.checked = false;
-        });
-        
-        // Reset Next button
-        const nextToFormBtn = document.getElementById('nextToForm');
-        if (nextToFormBtn) {
-            nextToFormBtn.disabled = true;
-            nextToFormBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
-            nextToFormBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        // Reset citizen form inputs
+        const citizenForm = document.getElementById('citizenRegistrationForm');
+        if (citizenForm) {
+            citizenForm.reset();
         }
-        
-        // Reset all form inputs
-        const forms = [document.getElementById('citizenRegistrationForm'), document.getElementById('workerRegistrationForm')];
-        forms.forEach(form => {
-            if (form) {
-                form.reset();
-            }
-        });
     }
     
     // ========================================
@@ -276,11 +192,7 @@ document.addEventListener('DOMContentLoaded', function() {
             citizenForm.addEventListener('submit', handleCitizenRegistration);
         }
         
-        // Worker Registration Form
-        const workerForm = document.getElementById('workerRegistrationForm');
-        if (workerForm) {
-            workerForm.addEventListener('submit', handleWorkerRegistration);
-        }
+
         
         // Contact Form
         const contactForm = document.getElementById('contactForm');
@@ -360,38 +272,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 1500);
     }
     
-    function handleWorkerRegistration(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(e.target);
-        const data = Object.fromEntries(formData);
-        
-        // Validation
-        if (!validateWorkerForm(data)) {
-            return;
-        }
-        
-        // Show loading state
-        const submitBtn = e.target.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Registering...';
-        submitBtn.disabled = true;
-        
-        // Simulate API call
-        setTimeout(() => {
-            showMessage('Worker registration successful! Welcome to TrashSmart!', 'success');
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-            
-            // Close modal and redirect to worker complaint page
-            setTimeout(() => {
-                closeModal(signupModal);
-                resetSignupForms();
-                showRoleSelection();
-                window.location.href = 'worker-complaint.html';
-            }, 2000);
-        }, 1500);
-    }
+
     
     function handleContactSubmit(e) {
         e.preventDefault();
@@ -463,43 +344,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return true;
     }
     
-    function validateWorkerForm(data) {
-        // Check required fields
-        const requiredFields = ['firstName', 'lastName', 'nic', 'jobRole', 'phone', 'email', 'password', 'confirmPassword'];
-        
-        for (let field of requiredFields) {
-            if (!data[field] || data[field].trim() === '') {
-                showMessage(`Please fill in the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()} field`, 'error');
-                return false;
-            }
-        }
-        
-        // Email validation
-        if (!isValidEmail(data.email)) {
-            showMessage('Please enter a valid email address', 'error');
-            return false;
-        }
-        
-        // Phone validation
-        if (!isValidPhone(data.phone)) {
-            showMessage('Please enter a valid phone number', 'error');
-            return false;
-        }
-        
-        // Password validation
-        if (data.password.length < 8) {
-            showMessage('Password must be at least 8 characters long', 'error');
-            return false;
-        }
-        
-        // Password confirmation
-        if (data.password !== data.confirmPassword) {
-            showMessage('Passwords do not match', 'error');
-            return false;
-        }
-        
-        return true;
-    }
+
     
     function validateContactForm(data) {
         // Check required fields

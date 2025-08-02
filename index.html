@@ -389,40 +389,10 @@
                 </button>
             </div>
             
-            <!-- Step 1: Role Selection -->
-            <div id="roleSelection" class="space-y-6">
-                <h3 class="text-xl font-semibold text-gray-800 text-center">Who Are You?</h3>
-                
-                <div class="space-y-4">
-                    <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:border-green-500 transition-colors">
-                        <input type="radio" name="role" value="citizen" class="text-green-600 focus:ring-green-500">
-                        <div class="ml-4">
-                            <div class="font-medium text-gray-800">Citizen</div>
-                            <div class="text-sm text-gray-600">I want to schedule waste pickups</div>
-                        </div>
-                    </label>
-                    
-                    <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:border-green-500 transition-colors">
-                        <input type="radio" name="role" value="worker" class="text-green-600 focus:ring-green-500">
-                        <div class="ml-4">
-                            <div class="font-medium text-gray-800">Worker</div>
-                            <div class="text-sm text-gray-600">I work in waste management</div>
-                        </div>
-                    </label>
-                </div>
-                
-                <button id="nextToForm" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors font-medium disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
-                    Next
-                </button>
-            </div>
-            
-            <!-- Step 2a: Citizen Registration Form -->
-            <div id="citizenForm" class="space-y-6 hidden">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-xl font-semibold text-gray-800">Citizen Registration</h3>
-                    <button id="backToRole" class="text-green-600 hover:text-green-700">
-                        <i class="fas fa-arrow-left mr-2"></i>Back
-                    </button>
+            <!-- Citizen Registration Form -->
+            <div id="citizenForm" class="space-y-6">
+                <div class="mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800 text-center">Citizen Registration</h3>
                 </div>
                 
                 <form id="citizenRegistrationForm" class="space-y-4">
@@ -493,76 +463,7 @@
                 </form>
             </div>
             
-            <!-- Step 2b: Worker Registration Form -->
-            <div id="workerForm" class="space-y-6 hidden">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-xl font-semibold text-gray-800">Worker Registration</h3>
-                    <button id="backToRoleWorker" class="text-green-600 hover:text-green-700">
-                        <i class="fas fa-arrow-left mr-2"></i>Back
-                    </button>
-                </div>
-                
-                <form id="workerRegistrationForm" class="space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="workerFirstName" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                            <input type="text" id="workerFirstName" name="firstName" required 
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                        </div>
-                        <div>
-                            <label for="workerLastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                            <input type="text" id="workerLastName" name="lastName" required 
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <label for="workerNIC" class="block text-sm font-medium text-gray-700 mb-1">NIC or Worker ID Number</label>
-                        <input type="text" id="workerNIC" name="nic" required 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                    </div>
-                    
-                    <div>
-                        <label for="workerRole" class="block text-sm font-medium text-gray-700 mb-1">Job Role</label>
-                        <select id="workerRole" name="jobRole" required 
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                            <option value="">Select a role</option>
-                            <option value="collector">Collector</option>
-                            <option value="sorter">Sorter</option>
-                            <option value="supervisor">Supervisor</option>
-                            <option value="driver">Driver</option>
-                        </select>
-                    </div>
-                    
-                    <div>
-                        <label for="workerPhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                        <input type="tel" id="workerPhone" name="phone" required 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                    </div>
-                    
-                    <div>
-                        <label for="workerEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                        <input type="email" id="workerEmail" name="email" required 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                    </div>
-                    
-                    <div>
-                        <label for="workerPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                        <input type="password" id="workerPassword" name="password" required 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                    </div>
-                    
-                    <div>
-                        <label for="workerConfirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
-                        <input type="password" id="workerConfirmPassword" name="confirmPassword" required 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
-                    </div>
-                    
-                    <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors font-medium">
-                        <i class="fas fa-user-plus mr-2"></i>Register as Worker
-                    </button>
-                </form>
-            </div>
+
             
             <div class="mt-6 text-center">
                 <p class="text-gray-600">Already have an account? 

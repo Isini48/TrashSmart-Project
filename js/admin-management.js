@@ -51,23 +51,13 @@ function initUserRemoval() {
         });
     });
     
-    // Worker removal buttons
-    const removeWorkerBtns = document.querySelectorAll('.remove-worker-btn');
-    removeWorkerBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            const row = this.closest('tr');
-            const userName = row.cells[0].textContent; // Full Name column
-            handleUserRemoval(row, userName, 'worker');
-        });
-    });
+
 }
 
 // Handle user removal with confirmation
 function handleUserRemoval(row, userName, userType) {
-    const userTypeText = userType === 'citizen' ? 'citizen' : 'worker';
-    
     // Show confirmation dialog
-    if (confirm(`Are you sure you want to remove ${userName} (${userTypeText})?`)) {
+    if (confirm(`Are you sure you want to remove ${userName} (citizen)?`)) {
         // Simulate API call
         const originalText = row.innerHTML;
         row.style.opacity = '0.5';
@@ -81,7 +71,7 @@ function handleUserRemoval(row, userName, userType) {
             
             setTimeout(() => {
                 row.remove();
-                showMessage(`${userName} (${userTypeText}) has been removed successfully!`, 'success');
+                showMessage(`${userName} (citizen) has been removed successfully!`, 'success');
                 updateStatistics(userType);
             }, 300);
         }, 500);
@@ -98,13 +88,6 @@ function updateStatistics(userType) {
         if (citizensCard) {
             let currentCount = parseInt(citizensCard.textContent);
             citizensCard.textContent = Math.max(0, currentCount - 1);
-        }
-    } else if (userType === 'worker') {
-        // Update Total Workers count
-        const workersCard = statsCards[1];
-        if (workersCard) {
-            let currentCount = parseInt(workersCard.textContent);
-            workersCard.textContent = Math.max(0, currentCount - 1);
         }
     }
 }
