@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Profile - TrashSmart</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="font-poppins bg-white">
+    
+    <!-- Header Section -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+        <nav class="container mx-auto px-12 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="images/trash-smart-logo.jpg" alt="TrashSmart Logo" class="h-10 w-auto">
+            </div>
+            
+            <!-- Navigation Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Home</a>
+                <a href="index.html#tips" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Tips</a>
+                <a href="index.html#about" class="nav-link text-gray-700 hover:text-green-600 transition-colors">About Us</a>
+                <a href="index.html#contact" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Contact Us</a>
+            </div>
+            
+            <!-- Logout Button -->
+            <div class="flex items-center space-x-4">
+                <button id="logoutBtn" class="text-brown-600 hover:text-brown-700 transition-colors">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-12 py-4 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-green-600 transition-colors">Home</a>
+                <a href="index.html#tips" class="block text-gray-700 hover:text-green-600 transition-colors">Tips</a>
+                <a href="index.html#about" class="block text-gray-700 hover:text-green-600 transition-colors">About Us</a>
+                <a href="index.html#contact" class="block text-gray-700 hover:text-green-600 transition-colors">Contact Us</a>
+                <div class="pt-4 border-t">
+                    <button id="mobileLogoutBtn" class="block w-full text-left text-brown-600 hover:text-brown-700 transition-colors">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        
+        <!-- Profile Header Section -->
+        <section class="py-16 bg-gradient-to-br from-green-50 to-brown-50">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Citizen Profile</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Manage your profile and track your waste collection requests.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                        <!-- Profile Picture -->
+                        <div class="relative">
+                            <img src="images/profile_picture.jpg" 
+                                 alt="Profile Picture" 
+                                 class="w-32 h-32 rounded-full object-cover border-4 border-green-200 shadow-lg">
+                            <button id="editProfilePicBtn" class="absolute bottom-0 right-0 bg-green-600 text-white p-2 rounded-full hover:bg-green-700 transition-colors">
+                                <i class="fas fa-camera text-sm"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Profile Information -->
+                        <div class="flex-1 text-center md:text-left">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Isini Kularathne</h2>
+                            <div class="grid md:grid-cols-2 gap-4 text-gray-600">
+                                <div class="flex items-center justify-center md:justify-start">
+                                    <i class="fas fa-map-marker-alt text-green-600 mr-2"></i>
+                                    <span>District: Colombo</span>
+                                </div>
+                                <div class="flex items-center justify-center md:justify-start">
+                                    <i class="fas fa-home text-green-600 mr-2"></i>
+                                    <span>Nearest Town: Dehiwala</span>
+                                </div>
+                                <div class="flex items-center justify-center md:justify-start">
+                                    <i class="fas fa-phone text-green-600 mr-2"></i>
+                                    <span>+94 71 234 5678</span>
+                                </div>
+                                <div class="flex items-center justify-center md:justify-start">
+                                    <i class="fas fa-envelope text-green-600 mr-2"></i>
+                                    <span>isini.kularathne@email.com</span>
+                                </div>
+                            </div>
+                            <button id="editProfileBtn" class="mt-6 bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-edit mr-2"></i>Edit Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Edit Profile Modal -->
+        <div id="editProfileModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl p-8 max-w-md w-full max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Edit Profile</h2>
+                    <button id="closeEditProfileModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="editProfileForm" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="editFirstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                            <input type="text" id="editFirstName" name="firstName" value="Isini" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label for="editLastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                            <input type="text" id="editLastName" name="lastName" value="Kularathne" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="editAddress" class="block text-sm font-medium text-gray-700 mb-2">Home Address</label>
+                        <textarea id="editAddress" name="address" rows="3" required 
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none">123 Main Street, Dehiwala</textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="editPhone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="editPhone" name="phone" value="+94 71 234 5678" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                    </div>
+                    
+                                            <div>
+                            <label for="editEmail" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="editEmail" name="email" value="isini.kularathne@email.com" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-transparent transition-all">
+                        </div>
+                    
+                    <div class="flex space-x-4">
+                        <button type="submit" class="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                            <i class="fas fa-save mr-2"></i>Save Changes
+                        </button>
+                        <button type="button" id="cancelEditProfile" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition-colors font-medium">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pending Requests Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Pending Requests</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Your current waste collection requests awaiting pickup.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <!-- Pending Request Card 1 -->
+                    <div class="bg-green-50 rounded-xl p-6 border border-green-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-leaf text-2xl text-green-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Organic Waste</span>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Pending</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div><strong>Request ID:</strong> #REQ001</div>
+                            <div><strong>Scheduled:</strong> Dec 15, 2024</div>
+                            <div><strong>Weight:</strong> 3-5 kg</div>
+                        </div>
+                        <button class="w-full mt-4 bg-brown-600 text-white py-2 rounded-lg hover:bg-brown-700 transition-colors text-sm">
+                            <i class="fas fa-times mr-2"></i>Cancel Request
+                        </button>
+                    </div>
+                    
+                    <!-- Pending Request Card 2 -->
+                    <div class="bg-blue-50 rounded-xl p-6 border border-blue-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-recycle text-2xl text-blue-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Plastic<br>Waste</span>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Pending</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div><strong>Request ID:</strong> #REQ002</div>
+                            <div><strong>Scheduled:</strong> Dec 18, 2024</div>
+                            <div><strong>Weight:</strong> 1-3 kg</div>
+                        </div>
+                        <button class="w-full mt-4 bg-brown-600 text-white py-2 rounded-lg hover:bg-brown-700 transition-colors text-sm">
+                            <i class="fas fa-times mr-2"></i>Cancel Request
+                        </button>
+                    </div>
+                    
+                    <!-- Pending Request Card 3 -->
+                    <div class="bg-purple-50 rounded-xl p-6 border border-purple-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-battery-full text-2xl text-purple-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Electronic Waste</span>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Pending</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div><strong>Request ID:</strong> #REQ006</div>
+                            <div><strong>Scheduled:</strong> Dec 20, 2024</div>
+                            <div><strong>Weight:</strong> 5-8 kg</div>
+                        </div>
+                        <button class="w-full mt-4 bg-brown-600 text-white py-2 rounded-lg hover:bg-brown-700 transition-colors text-sm">
+                            <i class="fas fa-times mr-2"></i>Cancel Request
+                        </button>
+                    </div>
+                    
+                    <!-- Pending Request Card 4 -->
+                    <div class="bg-yellow-50 rounded-xl p-6 border border-yellow-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-file-alt text-2xl text-yellow-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Paper<br>Waste</span>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Pending</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div><strong>Request ID:</strong> #REQ007</div>
+                            <div><strong>Scheduled:</strong> Dec 22, 2024</div>
+                            <div><strong>Weight:</strong> 1-2 kg</div>
+                        </div>
+                        <button class="w-full mt-4 bg-brown-600 text-white py-2 rounded-lg hover:bg-brown-700 transition-colors text-sm">
+                            <i class="fas fa-times mr-2"></i>Cancel Request
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Past Requests Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Past Requests</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Your completed waste collection requests.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <!-- Past Request Card 1 -->
+                    <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-leaf text-2xl text-green-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Organic Waste</span>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">Collected</span>
+                        </div>
+                                                 <div class="space-y-2 text-sm text-gray-600">
+                             <div><strong>Request ID:</strong> #REQ003</div>
+                             <div><strong>Collected:</strong> Dec 10, 2024</div>
+                             <div><strong>Weight:</strong> 2-4 kg</div>
+                         </div>
+                    </div>
+                    
+                    <!-- Past Request Card 2 -->
+                    <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-battery-full text-2xl text-purple-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Electronic Waste</span>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">Collected</span>
+                        </div>
+                                                 <div class="space-y-2 text-sm text-gray-600">
+                             <div><strong>Request ID:</strong> #REQ004</div>
+                             <div><strong>Collected:</strong> Dec 5, 2024</div>
+                             <div><strong>Weight:</strong> 5-8 kg</div>
+                         </div>
+                    </div>
+                    
+                    <!-- Past Request Card 3 -->
+                    <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-file-alt text-2xl text-yellow-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Paper Waste</span>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">Collected</span>
+                        </div>
+                                                 <div class="space-y-2 text-sm text-gray-600">
+                             <div><strong>Request ID:</strong> #REQ005</div>
+                             <div><strong>Collected:</strong> Nov 28, 2024</div>
+                             <div><strong>Weight:</strong> 1-2 kg</div>
+                         </div>
+                    </div>
+                    
+                    <!-- Past Request Card 4 -->
+                    <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-all min-h-[200px]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-glass-whiskey text-2xl text-blue-600 mr-3"></i>
+                                <span class="font-semibold text-gray-800">Glass Waste</span>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">Collected</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div><strong>Request ID:</strong> #REQ008</div>
+                            <div><strong>Collected:</strong> Nov 25, 2024</div>
+                            <div><strong>Weight:</strong> 3-4 kg</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Request Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">New Pickup Request</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Schedule a new waste collection pickup for your home.
+                    </p>
+                </div>
+                
+                <div class="max-w-2xl mx-auto">
+                    <form id="newRequestForm" class="bg-gray-50 rounded-2xl p-8 space-y-6">
+                        <div>
+                            <label for="pickupAddress" class="block text-sm font-medium text-gray-700 mb-2">Pickup Address</label>
+                            <textarea id="pickupAddress" name="address" rows="3" required 
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none"
+                                      placeholder="Enter your pickup address"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label for="wasteType" class="block text-sm font-medium text-gray-700 mb-2">Type of Waste</label>
+                            <select id="wasteType" name="wasteType" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                                <option value="">Select waste type</option>
+                                <option value="food">Food</option>
+                                <option value="glass">Glass</option>
+                                <option value="plastic">Plastic</option>
+                                <option value="polythene">Polythene</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="pickupDate" class="block text-sm font-medium text-gray-700 mb-2">Preferred Pickup Date</label>
+                            <input type="date" id="pickupDate" name="pickupDate" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                                   min="">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Weight</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="weight" value="below-1kg" class="mr-2 text-green-600">
+                                    <span class="text-sm">Below 1kg</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="weight" value="1-5kg" class="mr-2 text-green-600">
+                                    <span class="text-sm">1-5kg</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="weight" value="5-10kg" class="mr-2 text-green-600">
+                                    <span class="text-sm">5-10kg</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="weight" value="more-10kg" class="mr-2 text-green-600">
+                                    <span class="text-sm">More than 10kg</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-green-50 to-green-100 py-6">
+        <div class="container mx-auto px-12">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Company Info -->
+                <div class="flex items-center mb-3 md:mb-0">
+                    <img src="images/trash-smart-logo.jpg" alt="TrashSmart Logo" class="h-8 w-auto mr-3">
+                    <div>
+                        <p class="text-gray-800 text-xs max-w-md">
+                            Smart waste management for a sustainable future.
+                        </p>
+                        <div class="flex space-x-3 mt-1">
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-facebook text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-instagram text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-twitter text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-linkedin text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="flex space-x-4">
+                    <a href="index.html" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Home</a>
+                    <a href="index.html#tips" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Tips</a>
+                    <a href="index.html#about" class="text-gray-800 hover:text-green-600 transition-colors text-sm">About Us</a>
+                    <a href="index.html#contact" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Contact</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-200 mt-6 pt-6 text-center">
+                <p class="text-gray-700 text-sm">&copy; 2025 TrashSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="js/citizen-profile.js"></script>
+</body>
+</html>

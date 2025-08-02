@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management - TrashSmart</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="font-poppins bg-white">
+    
+    <!-- Header Section -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+        <nav class="container mx-auto px-12 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="images/trash-smart-logo.jpg" alt="TrashSmart Logo" class="h-10 w-auto">
+            </div>
+            
+            <!-- Navigation Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Home</a>
+                <a href="admin-dashboard.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Dashboard</a>
+                <a href="#citizens" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Citizens</a>
+                <a href="#workers" class="nav-link text-gray-700 hover:text-green-600 transition-colors">Workers</a>
+            </div>
+            
+            <!-- Logout Button -->
+            <div class="flex items-center space-x-4">
+                <button id="logoutBtn" class="text-brown-600 hover:text-brown-700 transition-colors">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-12 py-4 space-y-4">
+                <a href="index.html" class="block text-gray-700 hover:text-green-600 transition-colors">Home</a>
+                <a href="admin-dashboard.html" class="block text-gray-700 hover:text-green-600 transition-colors">Dashboard</a>
+                <a href="#citizens" class="block text-gray-700 hover:text-green-600 transition-colors">Citizens</a>
+                <a href="#workers" class="block text-gray-700 hover:text-green-600 transition-colors">Workers</a>
+                <div class="pt-4 border-t">
+                    <button id="mobileLogoutBtn" class="block w-full text-left text-brown-600 hover:text-brown-700 transition-colors">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        
+        <!-- Page Header Section -->
+        <section class="py-16 bg-gradient-to-br from-green-50 to-brown-50">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Admin Management</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Manage registered citizens, workers, and review worker complaints.
+                    </p>
+                </div>
+                
+                <!-- Statistics Cards -->
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <!-- Total Citizens -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 min-h-[200px]">
+                        <div class="flex flex-col items-center justify-center h-full text-center">
+                            <div class="bg-blue-100 p-4 rounded-lg mb-4">
+                                <i class="fas fa-users text-3xl text-blue-600"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Total Citizens</p>
+                            <p class="text-4xl font-bold text-gray-800">156</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Total Workers -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 min-h-[200px]">
+                        <div class="flex flex-col items-center justify-center h-full text-center">
+                            <div class="bg-green-100 p-4 rounded-lg mb-4">
+                                <i class="fas fa-hard-hat text-3xl text-green-600"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Total Workers</p>
+                            <p class="text-4xl font-bold text-gray-800">24</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Complaints -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 min-h-[200px]">
+                        <div class="flex flex-col items-center justify-center h-full text-center">
+                            <div class="bg-yellow-100 p-4 rounded-lg mb-4">
+                                <i class="fas fa-exclamation-triangle text-3xl text-yellow-600"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Active Complaints</p>
+                            <p class="text-4xl font-bold text-gray-800">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Citizens Table Section -->
+        <section id="citizens" class="py-16 bg-white">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Registered Citizens</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Manage all registered citizens in the TrashSmart platform.
+                    </p>
+                </div>
+                
+                <!-- Table Container -->
+                <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Full Name</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Email</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Phone Number</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Address</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">NIC Number</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <!-- Citizen 1 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Isini Kularathne</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">isini.kularathne@email.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 71 234 5678</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">123 Main Street, Dehiwala</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">199512345678</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-citizen-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Citizen 2 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Priya Fernando</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">priya.fernando@email.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 77 345 6789</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">456 Oak Avenue, Colombo</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198823456789</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-citizen-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Citizen 3 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Rajitha Silva</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">rajitha.silva@email.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 76 456 7890</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">789 Pine Road, Kandy</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">199034567890</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-citizen-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Citizen 4 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Dilshan Bandara</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">dilshan.bandara@email.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 75 567 8901</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">987 Cedar Lane, Anuradhapura</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198756789012</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-citizen-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Citizen 5 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Nadeesha Kumara</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">nadeesha.kumara@email.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 74 678 9012</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">555 River Road, Matara</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">199267890123</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-citizen-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workers Table Section -->
+        <section id="workers" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Registered Workers</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Manage all registered workers in the TrashSmart platform.
+                    </p>
+                </div>
+                
+                <!-- Table Container -->
+                <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Full Name</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Work ID</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">NIC Number</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Email</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Phone Number</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Address</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <!-- Worker 1 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Kamal Perera</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">WRK001</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198512345678</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">kamal.perera@trashsmart.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 71 111 1111</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">123 Worker Street, Colombo</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-worker-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Worker 2 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Sunil Fernando</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">WRK002</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198623456789</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">sunil.fernando@trashsmart.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 77 222 2222</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">456 Worker Avenue, Dehiwala</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-worker-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Worker 3 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Nimal Silva</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">WRK003</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198734567890</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">nimal.silva@trashsmart.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 76 333 3333</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">789 Worker Road, Kandy</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-worker-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Worker 4 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Ranjith Bandara</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">WRK004</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198845678901</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">ranjith.bandara@trashsmart.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 75 444 4444</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">987 Worker Lane, Anuradhapura</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-worker-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                                
+                                <!-- Worker 5 -->
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                                                         <td class="px-6 py-4 text-sm text-gray-900">Ajith Kumara</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">WRK005</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">198956789012</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">ajith.kumara@trashsmart.com</td>
+                                     <td class="px-6 py-4 text-sm text-gray-900">+94 74 555 5555</td>
+                                     <td class="px-6 py-4 text-sm text-gray-600">555 Worker Drive, Matara</td>
+                                     <td class="px-6 py-4">
+                                         <button class="remove-worker-btn bg-brown-600 text-white px-3 py-1 rounded text-xs hover:bg-brown-700 transition-colors">
+                                             Remove
+                                         </button>
+                                     </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Worker Complaints Section -->
+        <section id="complaints" class="py-16 bg-white">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Worker Complaints</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Review recent complaints submitted by workers.
+                    </p>
+                </div>
+                
+                <!-- Complaints Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                                         <!-- Complaint 1 - Citizen Behavior -->
+                     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                         <div class="flex items-start space-x-4">
+                             <div class="bg-red-100 p-3 rounded-lg">
+                                 <i class="fas fa-lightbulb text-xl text-red-600"></i>
+                             </div>
+                             <div class="flex-1">
+                                 <h3 class="font-semibold text-gray-800 mb-2">Kamal Perera</h3>
+                                 <p class="text-sm text-gray-600 mb-1">kamal.perera@trashsmart.com</p>
+                                 <p class="text-sm text-gray-600 mb-3">+94 71 111 1111</p>
+                                 <p class="text-sm text-gray-700">
+                                     Citizen refused to separate waste properly. Mixed all types together despite instructions.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                    
+                                         <!-- Complaint 2 - Citizen Behavior -->
+                     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                         <div class="flex items-start space-x-4">
+                             <div class="bg-yellow-100 p-3 rounded-lg">
+                                 <i class="fas fa-lightbulb text-xl text-yellow-600"></i>
+                             </div>
+                             <div class="flex-1">
+                                 <h3 class="font-semibold text-gray-800 mb-2">Sunil Fernando</h3>
+                                 <p class="text-sm text-gray-600 mb-1">sunil.fernando@trashsmart.com</p>
+                                 <p class="text-sm text-gray-600 mb-3">+94 77 222 2222</p>
+                                 <p class="text-sm text-gray-700">
+                                     Citizen was verbally abusive when asked to properly sort waste. Uncooperative behavior.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                    
+                                         <!-- Complaint 3 - Citizen Behavior -->
+                     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                         <div class="flex items-start space-x-4">
+                             <div class="bg-blue-100 p-3 rounded-lg">
+                                 <i class="fas fa-lightbulb text-xl text-blue-600"></i>
+                             </div>
+                             <div class="flex-1">
+                                 <h3 class="font-semibold text-gray-800 mb-2">Nimal Silva</h3>
+                                 <p class="text-sm text-gray-600 mb-1">nimal.silva@trashsmart.com</p>
+                                 <p class="text-sm text-gray-600 mb-3">+94 76 333 3333</p>
+                                 <p class="text-sm text-gray-700">
+                                     Citizen left waste outside designated area. Created safety hazard for collection.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                    
+                                         <!-- Complaint 4 - Citizen Behavior -->
+                     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                         <div class="flex items-start space-x-4">
+                             <div class="bg-green-100 p-3 rounded-lg">
+                                 <i class="fas fa-lightbulb text-xl text-green-600"></i>
+                             </div>
+                             <div class="flex-1">
+                                 <h3 class="font-semibold text-gray-800 mb-2">Ranjith Bandara</h3>
+                                 <p class="text-sm text-gray-600 mb-1">ranjith.bandara@trashsmart.com</p>
+                                 <p class="text-sm text-gray-600 mb-3">+94 75 444 4444</p>
+                                 <p class="text-sm text-gray-700">
+                                     Citizen consistently ignores pickup schedule. Always late or not available.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                    
+                                         <!-- Complaint 5 - Citizen Behavior -->
+                     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                         <div class="flex items-start space-x-4">
+                             <div class="bg-purple-100 p-3 rounded-lg">
+                                 <i class="fas fa-lightbulb text-xl text-purple-600"></i>
+                             </div>
+                             <div class="flex-1">
+                                 <h3 class="font-semibold text-gray-800 mb-2">Ajith Kumara</h3>
+                                 <p class="text-sm text-gray-600 mb-1">ajith.kumara@trashsmart.com</p>
+                                 <p class="text-sm text-gray-600 mb-3">+94 74 555 5555</p>
+                                 <p class="text-sm text-gray-700">
+                                     Citizen placed waste in wrong containers. Contaminated recyclable materials.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <!-- Complaint 6 - Citizen Behavior -->
+                     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                         <div class="flex items-start space-x-4">
+                             <div class="bg-orange-100 p-3 rounded-lg">
+                                 <i class="fas fa-lightbulb text-xl text-orange-600"></i>
+                             </div>
+                             <div class="flex-1">
+                                 <h3 class="font-semibold text-gray-800 mb-2">Samantha Perera</h3>
+                                 <p class="text-sm text-gray-600 mb-1">samantha.perera@trashsmart.com</p>
+                                 <p class="text-sm text-gray-600 mb-3">+94 73 666 6666</p>
+                                 <p class="text-sm text-gray-700">
+                                     Citizen refused to pay collection fee. Claimed service was unsatisfactory 
+                                     and threatened legal action against the company.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+                
+                <!-- View More Button -->
+                <div class="text-center">
+                    <button class="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition-colors font-medium shadow-lg hover:shadow-xl">
+                        <i class="fas fa-eye mr-2"></i>
+                        View More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Messages Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Contact Messages</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Review messages sent by citizens through the contact form.
+                    </p>
+                </div>
+                
+                <!-- Messages Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Message 1 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl text-blue-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 mb-2">Priya Fernando</h3>
+                                <p class="text-sm text-gray-600 mb-1">priya.fernando@email.com</p>
+                                <p class="text-sm text-gray-500 mb-3">Dec 20, 2024</p>
+                                <p class="text-sm text-gray-700">
+                                    I would like to know more about your recycling programs. Do you offer 
+                                    special collection for electronic waste? Looking forward to your response.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message 2 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-100 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl text-green-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 mb-2">Rajitha Silva</h3>
+                                <p class="text-sm text-gray-600 mb-1">rajitha.silva@email.com</p>
+                                <p class="text-sm text-gray-500 mb-3">Dec 19, 2024</p>
+                                <p class="text-sm text-gray-700">
+                                    Great service! The collection team is always punctual and professional. 
+                                    Thank you for helping keep our community clean and sustainable.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message 3 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl text-purple-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 mb-2">Dilshan Bandara</h3>
+                                <p class="text-sm text-gray-600 mb-1">dilshan.bandara@email.com</p>
+                                <p class="text-sm text-gray-500 mb-3">Dec 18, 2024</p>
+                                <p class="text-sm text-gray-700">
+                                    I have a question about the pickup schedule. Can you provide more information 
+                                    about the collection times for my area? Thank you.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message 4 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-yellow-100 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl text-yellow-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 mb-2">Nadeesha Kumara</h3>
+                                <p class="text-sm text-gray-600 mb-1">nadeesha.kumara@email.com</p>
+                                <p class="text-sm text-gray-500 mb-3">Dec 17, 2024</p>
+                                <p class="text-sm text-gray-700">
+                                    I missed my scheduled pickup yesterday. Can you reschedule for this week? 
+                                    I have accumulated waste that needs collection.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message 5 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-red-100 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl text-red-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 mb-2">Chamara Perera</h3>
+                                <p class="text-sm text-gray-600 mb-1">chamara.perera@email.com</p>
+                                <p class="text-sm text-gray-500 mb-3">Dec 16, 2024</p>
+                                <p class="text-sm text-gray-700">
+                                    I have a complaint about the collection service. The team left a mess 
+                                    in my driveway. Please address this issue promptly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message 6 -->
+                    <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-indigo-100 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl text-indigo-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 mb-2">Sanduni Jayasuriya</h3>
+                                <p class="text-sm text-gray-600 mb-1">sanduni.jayasuriya@email.com</p>
+                                <p class="text-sm text-gray-500 mb-3">Dec 15, 2024</p>
+                                <p class="text-sm text-gray-700">
+                                    I'm interested in learning more about your composting services. 
+                                    Do you offer any educational programs for waste reduction?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- View More Button -->
+                <div class="text-center">
+                    <button class="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition-colors font-medium shadow-lg hover:shadow-xl">
+                        <i class="fas fa-eye mr-2"></i>
+                        View More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-green-50 to-green-100 py-6">
+        <div class="container mx-auto px-12">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Company Info -->
+                <div class="flex items-center mb-3 md:mb-0">
+                    <img src="images/trash-smart-logo.jpg" alt="TrashSmart Logo" class="h-8 w-auto mr-3">
+                    <div>
+                        <p class="text-gray-800 text-xs max-w-md">
+                            Smart waste management for a sustainable future.
+                        </p>
+                        <div class="flex space-x-3 mt-1">
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-facebook text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-instagram text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-twitter text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-green-600 transition-colors">
+                                <i class="fab fa-linkedin text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="flex space-x-4">
+                    <a href="index.html" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Home</a>
+                    <a href="admin-dashboard.html" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Dashboard</a>
+                    <a href="#citizens" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Citizens</a>
+                    <a href="#workers" class="text-gray-800 hover:text-green-600 transition-colors text-sm">Workers</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-200 mt-6 pt-6 text-center">
+                <p class="text-gray-700 text-sm">&copy; 2025 TrashSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="js/admin-management.js"></script>
+</body>
+</html>
